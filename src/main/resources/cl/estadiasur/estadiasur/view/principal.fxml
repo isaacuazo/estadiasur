@@ -39,6 +39,9 @@
                         <TableColumn fx:id="colEstado" prefWidth="120.0" text="Estado" />
                         <TableColumn fx:id="colCosto" prefWidth="150.0" text="Costo total" />
                     </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
                     <placeholder>
                         <Label text="No hay alojamientos para mostrar." />
                     </placeholder>

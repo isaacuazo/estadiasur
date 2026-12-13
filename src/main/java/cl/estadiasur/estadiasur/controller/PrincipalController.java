@@ -1,5 +1,13 @@
 package cl.estadiasur.estadiasur.controller;
 
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+import java.net.URL;
 import cl.estadiasur.estadiasur.exception.PersistenciaException;
 import cl.estadiasur.estadiasur.exception.ReglaNegocioException;
 import cl.estadiasur.estadiasur.model.Alojamiento;
@@ -22,7 +30,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 public class PrincipalController {
-
+    private static final String VISTA_FORMULARIO = "/cl/estadiasur/estadiasur/view/formulario.fxml";
     @FXML private TextField txtBuscar;
     @FXML private TableView<Alojamiento> tablaAlojamientos;
     @FXML private TableColumn<Alojamiento, String> colCodigo;
@@ -74,15 +82,46 @@ public class PrincipalController {
     // ---------- Acciones ----------
     @FXML
     private void onNuevo() {
-        mostrarMensaje("El formulario se agrega en el siguiente paso.");
+        abrirFormulario(null);
     }
 
     @FXML
     private void onEditar() {
-        if (obtenerSeleccionado() == null) {
+        Alojamiento seleccionado = obtenerSeleccionado();
+        if (seleccionado != null) {
+            abrirFormulario(seleccionado);
+        }
+    }
+
+    // Abre la vista secundaria y le transfiere el repositorio y el alojamiento a editar
+    private void abrirFormulario(Alojamiento alojamiento) {
+        URL vista = PrincipalController.class.getResource(VISTA_FORMULARIO);
+        if (vista == null) {
+            mostrarMensaje("No se encontró la vista del formulario.");
             return;
         }
-        mostrarMensaje("El formulario se agrega en el siguiente paso.");
+        try {
+            FXMLLoader cargador = new FXMLLoader(vista);
+            Parent raiz = cargador.load();
+            FormularioController formulario = cargador.getController();
+            formulario.configurar(repositorio, alojamiento);
+
+            Stage ventana = new Stage();
+            ventana.setTitle(alojamiento == null ? "Nuevo alojamiento" : "Editar alojamiento");
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.initOwner(tablaAlojamientos.getScene().getWindow());
+            Scene escena = new Scene(raiz);
+            escena.getStylesheets().addAll(tablaAlojamientos.getScene().getStylesheets());
+            ventana.setScene(escena);
+            ventana.showAndWait();
+
+            aplicarBusqueda();
+            if (formulario.isGuardado()) {
+                mostrarMensaje(formulario.getMensajeResultado());
+            }
+        } catch (IOException e) {
+            mostrarMensaje("No se pudo abrir el formulario: " + e.getMessage());
+        }
     }
 
     @FXML

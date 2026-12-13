@@ -71,3 +71,26 @@
     -fx-border-color: #a9cfd6;
     -fx-padding: 8;
 }
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f4c5c;
+}
+
+.boton-secundario {
+    -fx-background-color: #6b8a91;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #587278;
+}
+
+.mensaje-error {
+    -fx-text-fill: #9c2d22;
+    -fx-background-color: #fdecea;
+    -fx-border-color: #e3a8a1;
+    -fx-padding: 8;
+}
+
+.check-box:disabled, .label:disabled {
+    -fx-opacity: 0.5;
+}
