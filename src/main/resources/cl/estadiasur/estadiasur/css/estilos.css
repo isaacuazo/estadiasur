@@ -1,0 +1,73 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f8f7;
+}
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f4c5c;
+}
+
+.subtitulo {
+    -fx-text-fill: #5b7c85;
+}
+
+.text-field, .combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #b7cfd3;
+}
+
+.text-field:focused {
+    -fx-border-color: #1f8a9e;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #0f4c5c;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #0f4c5c;
+    -fx-size: 36px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #cfe8ec;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #0b2e36;
+}
+
+.button {
+    -fx-background-color: #1f8a9e;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #167080;
+}
+
+.boton-peligro {
+    -fx-background-color: #c0392b;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #9c2d22;
+}
+
+.mensaje {
+    -fx-background-color: #e3f1f3;
+    -fx-border-color: #a9cfd6;
+    -fx-padding: 8;
+}
